@@ -30,6 +30,16 @@ Use the files in `backend/`:
 
 Set the backend host URL in Vercel as `VITE_API_BASE_URL`.
 
+## Render deployment
+
+This repository also includes `render.yaml` for a Render full-stack deployment:
+
+- `placement-portal-backend` — Python web service in `backend/`
+- `placement-portal-frontend` — static site in `frontend/`
+- `placement-portal-db` — managed PostgreSQL database
+
+After pushing the repo to GitHub, connect it to Render and deploy from `render.yaml`.
+
 ### Why this setup
 
 Vercel is ideal for the static Vue frontend. The current Flask backend uses SQLite and local file uploads, which are not suitable for Vercel serverless functions without an external database and storage.

@@ -1,0 +1,34 @@
+spec_version: 0.1
+services:
+  - name: placement-portal-backend
+    type: web_service
+    env: python
+    plan: starter
+    branch: main
+    path: backend
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn app:app
+    envVars:
+      - key: SQLALCHEMY_DATABASE_URI
+        fromService: placement-portal-db
+      - key: JWT_SECRET_KEY
+        value: super-secret-placement-key
+      - key: GENAI_API_KEY
+        value: ""
+      - key: PORT
+        value: "5000"
+  - name: placement-portal-frontend
+    type: static_site
+    env: static
+    plan: starter
+    branch: main
+    path: frontend
+    buildCommand: npm install && npm run build
+    publishPath: dist
+    envVars:
+      - key: VITE_API_BASE_URL
+        value: "https://<your-backend-host>.onrender.com"
+databases:
+  - name: placement-portal-db
+    type: postgres
+    plan: starter

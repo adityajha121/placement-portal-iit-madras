@@ -18,6 +18,8 @@ app.config['JWT_SECRET_KEY'] = os.getenv('JWT_SECRET_KEY', 'super-secret-placeme
 app.config['UPLOAD_FOLDER'] = os.getenv('UPLOAD_FOLDER', os.path.join(os.getcwd(), 'uploads', 'resumes'))
 app.config['PORT'] = int(os.getenv('PORT', '5000'))
 
+os.makedirs(app.config['UPLOAD_FOLDER'], exist_ok=True)
+
 CORS(app, resources={r"/api/*": {"origins": "*"}}, expose_headers=["Authorization"])
 
 db.init_app(app)
@@ -86,9 +88,6 @@ def placement_ai():
 
 
 
-
-# Neeche route register karte waqt:
-app.register_blueprint(student_bp, url_prefix='/api/student')
 
 def setup_database():
     with app.app_context():

@@ -27,6 +27,22 @@ This folder contains the Flask backend for the Placement Portal.
    gunicorn app:app
    ```
 
+## Render deployment
+
+This folder is ready for Render deployment using the root `render.yaml` manifest.
+
+After connecting the repo to Render, the backend service should be configured with:
+
+- `SQLALCHEMY_DATABASE_URI` from the managed database
+- `JWT_SECRET_KEY`
+- `GENAI_API_KEY`
+- `UPLOAD_FOLDER` (optional; defaults to `uploads/resumes`)
+- `PORT=5000`
+
+The frontend static site should be configured with:
+
+- `VITE_API_BASE_URL=https://<your-backend-host>`
+
 ## Vercel frontend integration
 
 After deploying the backend, set this variable in your Vercel frontend project:
