@@ -2,7 +2,7 @@ import os
 from flask import Flask, request, jsonify
 from flask_cors import CORS
 from werkzeug.security import generate_password_hash
-from google import genai
+import google.generativeai as genai
 from flask_jwt_extended import JWTManager
 from models import db, User
 from routes.auth import auth_bp
@@ -41,8 +41,10 @@ app.register_blueprint(student_bp, url_prefix='/api/student')
 MY_API_KEY = os.getenv('GENAI_API_KEY') or os.getenv('GOOGLE_API_KEY')
 if not MY_API_KEY:
     print('WARNING: GENAI_API_KEY is not set. /api/chatbot will be unavailable.')
+else:
+    genai.configure(api_key=MY_API_KEY)
 
-client = genai.Client(api_key=MY_API_KEY) if MY_API_KEY else None
+client = genai if MY_API_KEY else None
 
 @app.route('/api/chatbot', methods=['POST'])
 def placement_ai():
@@ -52,15 +54,17 @@ def placement_ai():
     if not user_message:
         return jsonify({"reply": "Kuch toh pucho!"}), 400
 
+    if client is None:
+        return jsonify({"reply": "AI service unavailable."}), 503
+
     try:
         # 3. Model name wahi dalo jo screenshot mein hai: gemini-3-flash-preview
-        response = client.models.generate_content(
-            model="gemini-3-flash-preview",
-            contents=f"You are a placement guide. User query: {user_message}"
-        )
+        model = client.GenerativeModel("models/gemini-3-flash-preview")
+        chat = model.start_chat()
+        response = chat.send_message(f"You are a placement guide. User query: {user_message}")
         
         # 4. Response handle karo
-        bot_reply = response.text if response.text else "Sorry, I couldn't get a response."
+        bot_reply = getattr(response, 'text', None) or str(response) or "Sorry, I couldn't get a response."
         return jsonify({"reply": bot_reply}), 200
         
     except Exception as e:
