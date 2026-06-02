@@ -2,5 +2,5 @@ Flask
 Flask-Cors
 Flask-JWT-Extended
 Flask-SQLAlchemy
-google-generative-ai
+google-generativeai==0.8.6
 Werkzeug
