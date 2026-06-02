@@ -24,7 +24,7 @@ This folder contains the Flask backend for the Placement Portal.
    ```
 4. Start the app:
    ```bash
-   gunicorn app:app
+   gunicorn app:app --bind 0.0.0.0:$PORT --timeout 60
    ```
 
 ## Render deployment

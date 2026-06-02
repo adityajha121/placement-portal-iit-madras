@@ -21,7 +21,7 @@
    - **Name**: `placement-portal-api` (or any name)
    - **Environment**: `Python 3`
    - **Build Command**: `pip install -r requirements.txt`
-   - **Start Command**: `gunicorn app:app --timeout 60`
+   - **Start Command**: `gunicorn app:app --bind 0.0.0.0:$PORT --timeout 60`
    - **Root Directory**: `backend`
 5. Click "Create Web Service"
 6. Under "Environment" tab, add these variables:
